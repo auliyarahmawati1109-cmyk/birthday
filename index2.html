@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>it's Your Birthday!!! ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #eaf3ff;
+  color: #355477;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
+  animation: fade .9s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 8vw, 4.5rem);
+  margin: 20px 0;
+}
+
+p {
+  max-width: 480px;
+  line-height: 1.9;
+  color: inherit;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+button {
+  border: none;
+  background: #769dc9;
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  margin-top: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #426f9e;
+  transform: translateY(-4px);
+}
+
+footer {
+  margin-top: 35px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* SCREEN 1 - PHOTO COVER */
+
+#screen1 {
+  background: #233d58;
+  color: white;
+  overflow: hidden;
+}
+
+.cover-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(10, 25, 45, .25),
+    rgba(10, 25, 45, .72)
+  );
+  z-index: 1;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+#screen1 p {
+  color: #f0f5ff;
+}
+
+#screen1 button {
+  background: #a4c5ec;
+  color: #294969;
+}
+
+/* SCREEN 2 - VIDEO */
+
+#screen2 {
+  background: #172e4c;
+  color: white;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 30, 55, .55);
+  z-index: 1;
+}
+
+.video-content {
+  position: relative;
+  z-index: 2;
+}
+
+.video-content p {
+  color: #e2edff;
+}
+
+/* SCREEN 3 - MAKE A WISH */
+
+#screen3 {
+  background: linear-gradient(
+    145deg,
+    #d9eaff,
+    #b7d3f2,
+    #e9f3ff
+  );
+  color: #31577f;
+}
+
+.wish-card {
+  width: min(100%, 460px);
+  padding: 35px 25px;
+  background: rgba(255,255,255,.65);
+  border: 1px solid white;
+  border-radius: 28px;
+  box-shadow: 0 15px 50px #5d86b322;
+}
+
+.cake {
+  width: 170px;
+  margin: 55px auto 25px;
+  cursor: pointer;
+}
+
+.candle {
+  height: 45px;
+  width: 12px;
+  margin: auto;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    45deg, white 0 5px, #8bb7e8 5px 10px
+  );
+  position: relative;
+}
+
+.flame {
+  position: absolute;
+  width: 16px;
+  height: 22px;
+  top: -23px;
+  left: -2px;
+  background: #ffd47a;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #ffca69;
+  animation: flicker .5s infinite alternate;
+}
+
+.cake-top {
+  height: 45px;
+  background: #83acd8;
+  border-radius: 12px 12px 5px 5px;
+  border-bottom: 10px solid #e9f4ff;
+}
+
+.cake-bottom {
+  height: 55px;
+  background: #5e8fc1;
+  border-radius: 5px 5px 15px 15px;
+}
+
+/* SCREEN 4 - LETTER */
+
+#screen4 {
+  background: linear-gradient(
+    140deg, #eaf3ff, #d4e7fa, #f5f8ff
+  );
+  color: #426487;
+}
+
+.letter {
+  max-width: 510px;
+  width: 100%;
+  padding: 35px 28px;
+  background: #ffffffd9;
+  border: 1px solid white;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px #628bb322;
+  text-align: left;
+  line-height: 2;
+}
+
+.letter h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.letter p {
+  color: #577493;
+  font-size: 14px;
+}
+
+.letter .closing {
+  text-align: center;
+  margin-top: 25px;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flicker {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 7s linear forwards;
+  z-index: 10;
+}
+
+@media(max-width: 480px) {
+  .letter {
+    padding: 25px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1. PHOTO COVER -->
+
+<section class="screen active" id="screen1">
+
+  <img src="photo.jpeg" class="cover-photo" alt="Birthday photo">
+
+  <div class="cover-overlay"></div>
+
+  <div class="cover-content">
+    <div class="eyebrow">A special day has arrived</div>
+
+    <h1>Hallo, Bang agung! ♡</h1>
+
+    <p>
+      Today is all about you.
+      I have a little surprise prepared,
+      especially for this special day.
+    </p>
+
+    <button onclick="nextScreen(2)">
+      Open Your Surprise ✨
+    </button>
+
+    <footer>MADE in Auliya Cantik ♡</footer>
+  </div>
+
+</section>
+
+
+<!-- 2. BIRTHDAY VIDEO -->
+
+<section class="screen" id="screen2">
+
+  <video class="bg-video" id="birthdayVideo"
+    playsinline controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <div class="video-overlay"></div>
+
+  <div class="video-content">
+    <div class="eyebrow">A little moment for you</div>
+
+      <p>
+      Take a moment, enjoy this little surprise
+      and let the beautiful memories play.
+    </p>
+
+    <button onclick="nextScreen(3)">
+      Make a Wish ✨
+    </button>
+  </div>
+
+</section>
+
+
+<!-- 3. MAKE A WISH -->
+
+<section class="screen" id="screen3">
+
+  <div class="eyebrow">Your special moment</div>
+
+  <h1>Make a Wish!</h1>
+
+  <div class="wish-card">
+
+    <div style="font-size:55px">🎂</div>
+
+    <h2 style="font-family:'Playfair Display';margin-top:10px">
+      Happy Birthday!
+    </h2>
+
+    <p>
+      A new chapter begins.
+      May this year bring you more happiness,
+      beautiful moments and endless blessings.
+    </p>
+
+    <div class="cake" onclick="blowCandles()">
+      <div class="candle">
+        <div class="flame" id="flame"></div>
+      </div>
+
+      <div class="cake-top"></div>
+      <div class="cake-bottom"></div>
+    </div>
+
+    <p id="wishText" style="font-size:13px">
+      Close your eyes and make a wish 🕯️
+      <br>Tap the candle when you're ready.
+    </p>
+
+  </div>
+
+  <button onclick="nextScreen(4)">
+    Read Your Birthday Letter 💌
+  </button>
+
+</section>
+
+
+<!-- 4. BIRTHDAY LETTER -->
+
+<section class="screen" id="screen4">
+
+  <div style="font-size:55px;margin-bottom:15px">
+    💌
+  </div>
+
+  <div class="eyebrow">A message from the heart</div>
+
+  <h1 style="font-size:2.7rem">
+    A Letter For You
+  </h1>
+
+  <div class="letter">
+
+    <h2>Happy Birthday! ♡</h2>
+
+    <p>
+      Selamat bertambah usia.
+      Semoga panjang umur, sehat selalu,
+      dan selalu diberikan keberkahan dalam hidup.
+      <br><br>
+
+      Semoga apa pun harapan kamu selalu diberikan
+      keberkahan dan selalu dipermudah jalannya.
+      <br><br>
+
+      Langkah yang terus berjalan, diri yang terus tumbuh.
+      Menjalankan setiap proses, momen kecil yang mungkin
+      menjadi titik tumpu, atau hal-hal besar yang datang
+      bergemuruh.
+      <br><br>
+
+      Semua hal itu adalah bagian dari perjalanan
+      yang harus disyukuri.
+      <br><br>
+
+      Semoga kamu selalu menemukan alasan untuk tersenyum,
+      menikmati setiap proses, dan terus bertumbuh
+      menjadi versi terbaik dari dirimu.
+    </p>
+
+    <div class="closing">
+      Selamat Ulang Tahun ♡
+    </div>
+
+  </div>
+
+  <button onclick="celebrate()">
+    One Last Surprise ✨
+  </button>
+
+  <div id="finalMessage" style="margin-top:25px"></div>
+
+  <footer>WISHING YOU ALL THE BEST ♡</footer>
+
+</section>
+
+
+<script>
+
+function nextScreen(number) {
+
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+  });
+
+  document.getElementById('screen' + number)
+    .classList.add('active');
+
+  const video = document.getElementById('birthdayVideo');
+
+  if (number === 2) {
+    video.currentTime = 0;
+    video.play().catch(() => {
+      console.log("Tekan tombol play untuk memulai video.");
+    });
+  } else {
+    video.pause();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function blowCandles() {
+
+  document.getElementById('flame').style.display = 'none';
+
+  document.getElementById('wishText').innerHTML =
+    "May all your wishes come true! 💙✨";
+
+  confetti();
+}
+
+function confetti() {
+
+  const symbols = ['💙','✨','🦋','⭐','❄️','🤍'];
+
+  for (let i = 0; i < 45; i++) {
+
+    const item = document.createElement('div');
+
+    item.className = 'heart';
+
+    item.innerHTML =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + 'vw';
+    item.style.fontSize = (15 + Math.random() * 20) + 'px';
+    item.style.animationDuration = (3 + Math.random() * 4) + 's';
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 7500);
+  }
+}
+
+function celebrate() {
+
+  confetti();
+
+  document.getElementById('finalMessage').innerHTML = `
+    <h2 style="
+      font-family:'Playfair Display';
+      color:#426f9e;
+      margin-bottom:12px">
+      Stay happy, always! 💙
+    </h2>
+    <p style="color:#577493">
+      May life always be kind to you.
+      Once again, happy birthday! ♡
+    </p>
+  `;
+}
+
+</script>
+
+</body>
+</html>
